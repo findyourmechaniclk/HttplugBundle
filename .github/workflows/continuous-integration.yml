@@ -106,6 +106,14 @@ jobs:
         run: "composer require --no-update symfony/console:${{ matrix.symfony-require }}"
         if: "${{ matrix.symfony-require }}"
 
+      - name: "Cache Composer dependencies"
+        uses: "actions/cache@v4"
+        with:
+          path: ~/.composer/cache/files
+          key: ${{ runner.os }}-composer-${{ hashFiles('composer.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-composer-
+
       - name: "Install dependencies with Composer"
         uses: "ramsey/composer-install@v3"
         with:
